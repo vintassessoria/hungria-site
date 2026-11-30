@@ -153,17 +153,14 @@ window.SITE_DATA = {
      status: "ingressos" | "esgotado" | "emBreve"
      --------------------------------------------------------------- */
   shows: [
-    { data: "2026-11-01", cidade: "Santa Maria",           uf: "Rio Grande do Sul" },
-    { data: "2026-11-02", ate: "2026-11-12", pausa: "Férias" },   // período sem shows
-    { data: "2026-11-13", cidade: "Guarulhos",             uf: "São Paulo" },
-    { data: "2026-11-14", cidade: "Poços de Caldas",       uf: "Minas Gerais" },
-    { data: "2026-11-19", cidade: "São Paulo",             uf: "São Paulo", local: "Juventus Hall ZL" },
-    { data: "2026-11-19", cidade: "São Paulo",             uf: "São Paulo", local: "Terra SP ZS" },
-    { data: "2026-11-20", cidade: "Porto Ferreira",        uf: "São Paulo" },
-    { data: "2026-11-21", cidade: "Avaré",                 uf: "São Paulo" },
-    { data: "2026-11-22", cidade: "São Bento do Sul",      uf: "Santa Catarina" },
-    { data: "2026-11-27", cidade: "Pelotas",               uf: "Rio Grande do Sul" },
-    { data: "2026-11-28", cidade: "Santana do Livramento", uf: "Rio Grande do Sul" },
+    { data: "2026-12-04", cidade: "Vitória",               uf: "Espírito Santo" },
+    { data: "2026-12-05", cidade: "Rio Claro",             uf: "São Paulo" },
+    { data: "2026-12-11", cidade: "Muriaé",                uf: "Minas Gerais" },
+    { data: "2026-12-12", cidade: "Conselheiro Lafaiete",  uf: "Minas Gerais" },
+    { data: "2026-12-13", cidade: "Guarujá",               uf: "São Paulo" },   // na planilha: "show fechado"
+    { data: "2026-12-18", cidade: "Santa Bárbara d'Oeste", uf: "São Paulo" },
+    { data: "2026-12-19", cidade: "Ribeirão Preto",        uf: "São Paulo" },
+    // recesso 20/12 a 15/01 ainda não confirmado — não publicar por enquanto
   ],
 
   /* ---------------------------------------------------------------
