@@ -816,9 +816,19 @@
     e.preventDefault(); const f = e.target; let ok = true;
     $$("input, textarea", f).forEach((el) => { const ruim = el.required && !el.value.trim(); el.classList.toggle("err", ruim); if (ruim) ok = false; });
     if (!ok) { $("#formMsg").textContent = "Preencha os campos obrigatórios."; return; }
-    const d = new FormData(f), corpo = `Nome: ${d.get("nome")}\nE-mail: ${d.get("email")}\n\n${d.get("mensagem")}`;
-    location.href = `mailto:${A.emailBooking || A.email}?subject=${encodeURIComponent("[Site] " + d.get("assunto"))}&body=${encodeURIComponent(corpo)}`;
-    $("#formMsg").textContent = "Abrindo seu app de e-mail…";
+    // envia para o WhatsApp do booking, com cada campo em uma linha
+    const d = new FormData(f), v = (k) => String(d.get(k) || "").trim();
+    const texto = [
+      `*Contato pelo site — ${v("assunto")}*`, "",
+      `*Nome:* ${v("nome")}`,
+      `*E-mail:* ${v("email")}`,
+      `*Assunto:* ${v("assunto")}`, "",
+      "*Mensagem:*", v("mensagem"),
+    ].join("\n");
+    const url = `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(texto)}`;
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;   // nova aba bloqueada (ex.: app do Instagram): abre na mesma
+    $("#formMsg").textContent = "Abrindo o WhatsApp…";
   });
   $("#newsForm").addEventListener("submit", (e) => {
     e.preventDefault(); const email = e.target.email.value.trim();
