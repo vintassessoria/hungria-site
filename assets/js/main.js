@@ -799,9 +799,14 @@
   }
 
   // --- contato ---
-  const cards = [["Booking / Shows", A.emailBooking], ["Imprensa", A.emailImprensa], ["Geral", A.email]].filter(([, v]) => v);
-  $("#contactCards").innerHTML = cards.map(([t, mail]) => `<div class="cta__card"><h4>${esc(t)}</h4><a href="mailto:${esc(mail)}">${esc(mail)}</a></div>`).join("");
-  $("#footerContato").insertAdjacentHTML("beforeend", cards.map(([t, mail]) => `<a href="mailto:${esc(mail)}">${esc(t)}</a>`).join(""));
+  // cada contato: e-mail se existir; senão WhatsApp com o assunto já escrito
+  const wa = (assunto) => `https://wa.me/${A.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site oficial do Hungria. Assunto: " + assunto)}`;
+  const cards = [["Booking / Shows", A.emailBooking, "Booking / contratação de show"], ["Imprensa", A.emailImprensa, "Imprensa"], ["Geral", A.email, "Contato geral"]]
+    .map(([t, mail, assunto]) => mail ? { t, href: "mailto:" + mail, txt: mail, ext: false } : (A.whatsapp ? { t, href: wa(assunto), txt: "WhatsApp " + (A.whatsappExibir || ""), ext: true } : null))
+    .filter(Boolean);
+  const alvo = (c) => c.ext ? ' target="_blank" rel="noopener"' : "";
+  $("#contactCards").innerHTML = cards.map((c) => `<div class="cta__card"><h4>${esc(c.t)}</h4><a href="${esc(c.href)}"${alvo(c)}>${esc(c.txt)}</a></div>`).join("");
+  $("#footerContato").insertAdjacentHTML("beforeend", cards.map((c) => `<a href="${esc(c.href)}"${alvo(c)}>${esc(c.t)}</a>`).join(""));
 
   // --- brasas (vermelho, limitadas, só desktop capaz) ---
   const embers = $("#embers");
@@ -842,7 +847,7 @@
   const tag = document.createElement("script"); tag.type = "application/ld+json";
   tag.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "MusicGroup",
     name: A.nomeCompleto, alternateName: A.nome, genre: ["Rap", "Hip Hop", "Trap"],
-    foundingLocation: { "@type": "Place", name: A.origem }, url: D.seo.urlSite, email: A.email, sameAs: Object.values(D.links).filter(Boolean) });
+    foundingLocation: { "@type": "Place", name: A.origem }, url: D.seo.urlSite, email: A.email || undefined, telephone: A.whatsapp ? "+" + A.whatsapp : undefined, sameAs: Object.values(D.links).filter(Boolean) });
   document.head.appendChild(tag);
 
   /* ==================================================================

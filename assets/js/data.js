@@ -15,9 +15,12 @@ window.SITE_DATA = {
     nomeCompleto: "Hungria Hip Hop",
     tagline: "Rap. Brasília. Coração.",
     origem: "Brasília — DF",
-    email: "contato@hungriaoficial.com",
-    emailBooking: "booking@hungriaoficial.com",
-    emailImprensa: "imprensa@hungriaoficial.com",
+    // E-mails ainda NÃO existem (domínio sem MX em 12/2026). Vazio => o contato vai para o WhatsApp.
+    // Quando as caixas forem criadas, é só preencher: contato@ / booking@ / imprensa@hungriaoficial.com
+    email: "",
+    emailBooking: "",
+    emailImprensa: "",
+    whatsappExibir: "(11) 98196-0396",
     whatsapp: "5511981960396",                   // (11) 98196-0396 — contato oficial (desde 12/2026)
   },
 

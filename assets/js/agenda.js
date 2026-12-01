@@ -29,8 +29,13 @@
   if ($("#footerSocial")) $("#footerSocial").insertAdjacentHTML("beforeend", socialHTML);
   if ($("#mnavSocial")) $("#mnavSocial").innerHTML = socialHTML;
 
-  const cards = [["Booking / Shows", A.emailBooking], ["Imprensa", A.emailImprensa], ["Geral", A.email]].filter(([, v]) => v);
-  if ($("#footerContato")) $("#footerContato").insertAdjacentHTML("beforeend", cards.map(([t, mail]) => `<a href="mailto:${esc(mail)}">${esc(t)}</a>`).join(""));
+  // cada contato: e-mail se existir; senão WhatsApp com o assunto já escrito
+  const wa = (assunto) => `https://wa.me/${A.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site oficial do Hungria. Assunto: " + assunto)}`;
+  const cards = [["Booking / Shows", A.emailBooking, "Booking / contratação de show"], ["Imprensa", A.emailImprensa, "Imprensa"], ["Geral", A.email, "Contato geral"]]
+    .map(([t, mail, assunto]) => mail ? { t, href: "mailto:" + mail, txt: mail, ext: false } : (A.whatsapp ? { t, href: wa(assunto), txt: "WhatsApp " + (A.whatsappExibir || ""), ext: true } : null))
+    .filter(Boolean);
+  const alvo = (c) => c.ext ? ' target="_blank" rel="noopener"' : "";
+  if ($("#footerContato")) $("#footerContato").insertAdjacentHTML("beforeend", cards.map((c) => `<a href="${esc(c.href)}"${alvo(c)}>${esc(c.t)}</a>`).join(""));
 
   /* --- menu mobile ---------------------------------------------------- */
   const burger = $("#burger"), mnav = $("#mnav"), menuClose = $("#menuClose");
