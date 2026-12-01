@@ -31,10 +31,10 @@ window.SITE_DATA = {
     tiktok:    "https://www.tiktok.com/@oficialhungria",
     whatsapp:  "https://wa.me/5561983486282",          // (61) 98348-6282 — Eduardo (booking)
     appleMusic:"https://music.apple.com/br/artist/hungria-hip-hop/821982180",
-    deezer:    "https://www.deezer.com/br/artist/6486089",                     // TODO conferir
+    deezer:    "https://www.deezer.com/br/artist/5454687",          // conferido 01/12/2026 (2,4 mi fãs)
     amazon:    "",
     tidal:     "",
-    facebook:  "https://www.facebook.com/hungriahiphopoficial",
+    facebook:  "https://www.facebook.com/hungriaoficial",              // página verificada, 8,3 mi seguidores (01/12/2026)
     x:         "",
   },
 
