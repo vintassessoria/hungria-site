@@ -15,9 +15,9 @@ window.SITE_DATA = {
     nomeCompleto: "Hungria Hip Hop",
     tagline: "Rap. Brasília. Coração.",
     origem: "Brasília — DF",
-    email: "contato@hungriaoficial.com.br",     // TODO e-mail real
-    emailBooking: "booking@hungriaoficial.com.br", // TODO
-    emailImprensa: "imprensa@hungriaoficial.com.br", // TODO
+    email: "contato@hungriaoficial.com",
+    emailBooking: "booking@hungriaoficial.com",
+    emailImprensa: "imprensa@hungriaoficial.com",
     whatsapp: "5561983486282",                   // (61) 98348-6282 — Eduardo (booking)
   },
 
@@ -30,7 +30,7 @@ window.SITE_DATA = {
     instagram: "https://www.instagram.com/hungria_oficial/",
     tiktok:    "https://www.tiktok.com/@oficialhungria",
     whatsapp:  "https://wa.me/5561983486282",          // (61) 98348-6282 — Eduardo (booking)
-    appleMusic:"https://music.apple.com/br/artist/hungria-hip-hop/1140018064", // TODO conferir
+    appleMusic:"https://music.apple.com/br/artist/hungria-hip-hop/821982180",
     deezer:    "https://www.deezer.com/br/artist/6486089",                     // TODO conferir
     amazon:    "",
     tidal:     "",
@@ -235,6 +235,6 @@ window.SITE_DATA = {
      12. SEO
      --------------------------------------------------------------- */
   seo: {
-    urlSite: "https://www.hungriaoficial.com.br", // TODO domínio final
+    urlSite: "https://www.hungriaoficial.com",
   },
 };

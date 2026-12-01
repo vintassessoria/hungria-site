@@ -7,15 +7,20 @@
 
 <meta name="description" content="Site oficial do Hungria. Ouça no Spotify, assista aos clipes, confira a turnê e fale com o booking.">
 <meta name="theme-color" content="#050505">
-<link rel="canonical" href="https://www.hungriaoficial.com.br/">
+<link rel="canonical" href="https://www.hungriaoficial.com/">
 
 <meta property="og:type" content="music.musician">
 <meta property="og:site_name" content="Hungria">
 <meta property="og:title" content="Hungria — Site Oficial">
 <meta property="og:description" content="Ouça no Spotify, assista aos clipes, confira a turnê e fale com o booking.">
-<meta property="og:image" content="https://pub-dfd14236a91140a5a1e41c79f0a83fe4.r2.dev/hungria/img/og-cover.svg">
+<meta property="og:image" content="https://www.hungriaoficial.com/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hungria cantando no palco">
+<meta property="og:url" content="https://www.hungriaoficial.com/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.hungriaoficial.com/assets/img/og-cover.jpg">
 
 <link rel="icon" href="https://pub-dfd14236a91140a5a1e41c79f0a83fe4.r2.dev/hungria/img/favicon.svg" type="image/svg+xml">
 
@@ -26,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261130a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201a">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 
@@ -256,7 +261,6 @@
     <a href="#sobre" tabindex="-1">Sobre</a>
     <a href="#jornada" tabindex="-1">Trajetória</a>
   </nav>
-  <a class="hd__cta" href="#" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Ouvir</a>
   <button class="hd__burger" id="burger" aria-label="Menu" aria-expanded="false" tabindex="-1" aria-hidden="true"><span></span><span></span></button>
 
   <!-- MorphedMenu: pílula que faz morph num painel com os links -->
@@ -297,6 +301,7 @@
 
 <!-- ============ HERO (camadas: foto · fumaça · luz · poeira · texto) ============ -->
 <section class="hero hero--center" id="inicio" data-hero>
+  <h1 class="sr-only">Hungria — Site Oficial</h1>
   <div class="hero__stage" id="heroStage">
     <div class="hero__layer hero__photo" data-depth="14">
       <img id="heroImg" src="" alt="Hungria ao vivo no palco">
@@ -546,7 +551,7 @@
 <footer class="ft">
   <div class="wrap">
     <div class="ft__grid">
-      <div class="ft__col"><h4>Navegue</h4><a href="#musica">Música</a><a href="#turne">Turnê</a><a href="#sobre">Sobre</a></div>
+      <div class="ft__col"><h4>Navegue</h4><a href="#musica">Música</a><a href="/agenda">Agenda</a><a href="#sobre">Sobre</a></div>
       <div class="ft__col" id="footerPlat"><h4>Ouça</h4></div>
       <div class="ft__col" id="footerSocial"><h4>Siga</h4></div>
       <div class="ft__col" id="footerContato"><h4>Contato</h4></div>
@@ -575,8 +580,8 @@
 
 <!-- scroll suave com inércia (estilo Sand) — degrada sem ele -->
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="assets/js/data.js?v=20261130a"></script>
-<script src="assets/js/main.js?v=20261130a"></script>
+<script src="assets/js/data.js?v=20261201a"></script>
+<script src="assets/js/main.js?v=20261201a"></script>
 <!-- Lançamento: clicar na capa troca pela reprodução do clipe (YouTube) -->
 <script>
 (function(){
