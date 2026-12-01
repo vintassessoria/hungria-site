@@ -1195,3 +1195,20 @@ html.lenis, html.lenis body{ height:auto; }
   .atmos__fog--2{ animation-duration:58s !important; }
   .atmos__fog--3{ animation-duration:52s !important; }
 }
+
+/* ============ BOTÃO FLUTUANTE DE WHATSAPP (todas as páginas) ============ */
+.wafloat{ position:fixed; z-index:100; right:max(20px, env(safe-area-inset-right)); bottom:max(20px, env(safe-area-inset-bottom));
+  width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#fff;
+  box-shadow:0 8px 26px rgba(0,0,0,.45), 0 0 0 0 rgba(37,211,102,.5);
+  transition:transform .25s var(--e-out, ease), box-shadow .25s; animation:wafloat-in .5s .8s backwards, wafloat-pulse 2.6s 1.6s 3; }
+.wafloat svg{ width:30px; height:30px; }
+.wafloat:hover{ transform:scale(1.07); }
+.wafloat:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.wafloat__tip{ position:absolute; right:calc(100% + 12px); top:50%; transform:translate(6px,-50%); white-space:nowrap;
+  background:#fff; color:#111; font:600 13px/1 var(--font-body, sans-serif); padding:9px 12px; border-radius:6px;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+@media (hover:hover){ .wafloat:hover .wafloat__tip{ opacity:1; transform:translate(0,-50%); } }
+@media (max-width:600px){ .wafloat{ width:52px; height:52px; right:16px; bottom:16px; } .wafloat svg{ width:27px; height:27px; } }
+@keyframes wafloat-in{ from{ opacity:0; transform:translateY(16px) scale(.8); } to{ opacity:1; transform:none; } }
+@keyframes wafloat-pulse{ 0%{ box-shadow:0 8px 26px rgba(0,0,0,.45), 0 0 0 0 rgba(37,211,102,.5); } 70%{ box-shadow:0 8px 26px rgba(0,0,0,.45), 0 0 0 16px rgba(37,211,102,0); } 100%{ box-shadow:0 8px 26px rgba(0,0,0,.45), 0 0 0 0 rgba(37,211,102,0); } }
+@media (prefers-reduced-motion: reduce){ .wafloat{ animation:none; } }
