@@ -21,7 +21,7 @@ window.SITE_DATA = {
     emailBooking: "",
     emailImprensa: "",
     whatsappExibir: "(11) 98196-0396",
-    whatsapp: "5511981960396",                   // (11) 98196-0396 — contato oficial (desde 12/2026)
+    whatsapp: "",   // contatos retirados do site em 02/12/2026 (último número usado: 5511981960396)
   },
 
   /* ---------------------------------------------------------------
@@ -32,7 +32,7 @@ window.SITE_DATA = {
     youtube:   "https://www.youtube.com/channel/UCAI8SmRbXgSpP8Zo3xZbxzQ",
     instagram: "https://www.instagram.com/hungria_oficial/",
     tiktok:    "https://www.tiktok.com/@oficialhungria",
-    whatsapp:  "https://wa.me/5511981960396",          // (11) 98196-0396
+    whatsapp:  "",   // retirado do site em 02/12/2026
     appleMusic:"https://music.apple.com/br/artist/hungria-hip-hop/821982180",
     deezer:    "https://www.deezer.com/br/artist/5454687",          // conferido 01/12/2026 (2,4 mi fãs)
     amazon:    "",

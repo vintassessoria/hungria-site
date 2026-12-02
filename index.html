@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hungria — Site Oficial</title>
 
-<meta name="description" content="Site oficial do Hungria. Ouça no Spotify, assista aos clipes, confira a turnê e fale com o booking.">
+<meta name="description" content="Site oficial do Hungria. Ouça no Spotify, assista aos clipes e confira a agenda de shows.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://www.hungriaoficial.com/">
 
 <meta property="og:type" content="music.musician">
 <meta property="og:site_name" content="Hungria">
 <meta property="og:title" content="Hungria — Site Oficial">
-<meta property="og:description" content="Ouça no Spotify, assista aos clipes, confira a turnê e fale com o booking.">
+<meta property="og:description" content="Ouça no Spotify, assista aos clipes e confira a agenda de shows.">
 <meta property="og:image" content="https://www.hungriaoficial.com/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261201f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261202a">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 
@@ -276,7 +276,6 @@
           <a href="/agenda" role="menuitem" data-cur><small>02</small>Agenda</a>
           <a href="#sobre" role="menuitem" data-cur><small>03</small>Sobre</a>
           <a href="#jornada" role="menuitem" data-cur><small>04</small>Trajetória</a>
-          <a href="#contato" role="menuitem" data-cur><small>05</small>Contato</a>
         </nav>
         <a class="mmenu__cta" id="hdCta" href="#" target="_blank" rel="noopener" data-cur>Ouvir no Spotify</a>
       </div>
@@ -292,7 +291,6 @@
     <a href="/agenda"><i>02</i> Agenda</a>
     <a href="#sobre"><i>03</i> Sobre</a>
     <a href="#jornada"><i>04</i> Trajetória</a>
-    <a href="#contato"><i>05</i> Contato</a>
   </nav>
   <div class="mnav__social" id="mnavSocial"></div>
 </div>
@@ -402,7 +400,6 @@
       <p class="head__d">Próximas datas.</p>
     </div>
     <div class="dates" id="shows-list"></div>
-    <p class="dates__note reveal">Quer o Hungria na sua cidade? <a href="#contato" data-cur>Fale com o booking</a>.</p>
   </div>
 </section>
 
@@ -460,9 +457,6 @@
       <div class="jrn__label jrn__label--r" id="jornadaSeloDir"></div>
     </div>
     <div class="jrn__grid" id="jornada-grid"></div>
-    <div class="jrn__cta reveal">
-      <a class="jrn__link" href="#contato" data-cur>→ Orçar um projeto</a>
-    </div>
   </div>
 </section>
 
@@ -511,40 +505,6 @@
   </div>
 </section>
 
-<!-- ============ CONTATO ============ -->
-<section class="cta bg-reveal" id="contato">
-  <div class="cta__embers" id="embers" aria-hidden="true"></div>
-  <div class="wrap cta__inner">
-    <div class="cta__left reveal">
-      <span class="tag">05 — Contato</span>
-      <h2 class="h2 cta__title">Fique por dentro<br>e fale com a gente</h2>
-      <form class="news" id="newsForm" novalidate>
-        <input type="email" name="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
-        <button class="btn" type="submit" data-cur>Inscrever</button>
-      </form>
-      <p class="news__msg" id="newsMsg" role="status"></p>
-      <div class="cta__cards" id="contactCards"></div>
-    </div>
-    <form class="form reveal" id="contactForm" novalidate>
-      <div class="form__row">
-        <label>Nome<input type="text" name="nome" required></label>
-        <label>E-mail<input type="email" name="email" required></label>
-      </div>
-      <label>Assunto
-        <select name="assunto">
-          <option>Booking / Contratação de show</option>
-          <option>Imprensa</option>
-          <option>Parceria / Publicidade</option>
-          <option>Outro</option>
-        </select>
-      </label>
-      <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
-      <button class="btn" type="submit" data-cur>Enviar pelo WhatsApp</button>
-      <p class="form__msg" id="formMsg" role="status"></p>
-    </form>
-  </div>
-</section>
-
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -554,7 +514,6 @@
       <div class="ft__col"><h4>Navegue</h4><a href="#musica">Música</a><a href="/agenda">Agenda</a><a href="#sobre">Sobre</a></div>
       <div class="ft__col" id="footerPlat"><h4>Ouça</h4></div>
       <div class="ft__col" id="footerSocial"><h4>Siga</h4></div>
-      <div class="ft__col" id="footerContato"><h4>Contato</h4></div>
     </div>
 
     <!-- Régua de logos (best · Hungria · MVR). Só a "best" é clicável -> Instagram. -->
@@ -580,9 +539,8 @@
 
 <!-- scroll suave com inércia (estilo Sand) — degrada sem ele -->
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="assets/js/data.js?v=20261201f"></script>
-<script src="assets/js/main.js?v=20261201f"></script>
-<script src="assets/js/wa-float.js?v=20261201f"></script>
+<script src="assets/js/data.js?v=20261202a"></script>
+<script src="assets/js/main.js?v=20261202a"></script>
 <!-- Lançamento: clicar na capa troca pela reprodução do clipe (YouTube) -->
 <script>
 (function(){

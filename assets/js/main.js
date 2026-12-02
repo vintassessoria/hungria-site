@@ -805,8 +805,8 @@
     .map(([t, mail, assunto]) => mail ? { t, href: "mailto:" + mail, txt: mail, ext: false } : (A.whatsapp ? { t, href: wa(assunto), txt: "WhatsApp " + (A.whatsappExibir || ""), ext: true } : null))
     .filter(Boolean);
   const alvo = (c) => c.ext ? ' target="_blank" rel="noopener"' : "";
-  $("#contactCards").innerHTML = cards.map((c) => `<div class="cta__card"><h4>${esc(c.t)}</h4><a href="${esc(c.href)}"${alvo(c)}>${esc(c.txt)}</a></div>`).join("");
-  $("#footerContato").insertAdjacentHTML("beforeend", cards.map((c) => `<a href="${esc(c.href)}"${alvo(c)}>${esc(c.t)}</a>`).join(""));
+  if ($("#contactCards")) $("#contactCards").innerHTML = cards.map((c) => `<div class="cta__card"><h4>${esc(c.t)}</h4><a href="${esc(c.href)}"${alvo(c)}>${esc(c.txt)}</a></div>`).join("");
+  if ($("#footerContato")) $("#footerContato").insertAdjacentHTML("beforeend", cards.map((c) => `<a href="${esc(c.href)}"${alvo(c)}>${esc(c.t)}</a>`).join(""));
 
   // --- brasas (vermelho, limitadas, só desktop capaz) ---
   const embers = $("#embers");
@@ -817,7 +817,7 @@
   /* ==================================================================
      FORMULÁRIOS (sem back-end — ver README)
      ================================================================== */
-  $("#contactForm").addEventListener("submit", (e) => {
+  if ($("#contactForm")) $("#contactForm").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target; let ok = true;
     $$("input, textarea", f).forEach((el) => { const ruim = el.required && !el.value.trim(); el.classList.toggle("err", ruim); if (ruim) ok = false; });
     if (!ok) { $("#formMsg").textContent = "Preencha os campos obrigatórios."; return; }
@@ -835,7 +835,7 @@
     if (w) w.opener = null; else location.href = url;   // nova aba bloqueada (ex.: app do Instagram): abre na mesma
     $("#formMsg").textContent = "Abrindo o WhatsApp…";
   });
-  $("#newsForm").addEventListener("submit", (e) => {
+  if ($("#newsForm")) $("#newsForm").addEventListener("submit", (e) => {
     e.preventDefault(); const email = e.target.email.value.trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) { $("#newsMsg").textContent = "Digite um e-mail válido."; return; }
     $("#newsMsg").textContent = "Pronto, você está na lista."; e.target.reset();
